@@ -1,13 +1,41 @@
+import type { Metadata } from "next";
 import { FadeIn } from "@/components/ui/fade-in";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { buildGraph, webPageSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/config";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Mentions Légales | Les Nuances du Plaisir",
-};
+  description:
+    "Mentions légales du site Les Nuances du Plaisir : éditeur, hébergement, propriété intellectuelle, responsabilité, conditions d'annulation.",
+  path: "/mentions-legales",
+  noIndex: true,
+});
 
 export default function MentionsLegalesPage() {
+  const breadcrumbItems = [
+    { name: "Accueil", href: "/" },
+    { name: "Mentions Légales", href: "/mentions-legales" },
+  ];
+  const breadcrumb = breadcrumbSchema(breadcrumbItems);
+
+  const graph = buildGraph([
+    webPageSchema({
+      url: `${SITE_URL}/mentions-legales`,
+      name: "Mentions Légales",
+      description: "Mentions légales du site Les Nuances du Plaisir.",
+      breadcrumbId: breadcrumb["@id"] as string,
+    }),
+    breadcrumb,
+  ]);
+
   return (
     <main className="min-h-screen bg-background py-20 md:py-32">
+      <JsonLd data={graph} />
       <div className="container mx-auto px-4 md:px-8 max-w-3xl">
+        <Breadcrumbs items={breadcrumbItems} align="center" className="mb-8" />
         <FadeIn>
           <h1 className="text-4xl md:text-5xl font-bold text-secondary mb-10 text-center">
             Mentions Légales

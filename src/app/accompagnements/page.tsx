@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -10,67 +12,106 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { buildMetadata } from "@/lib/seo/metadata";
+import {
+  buildGraph,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+  serviceSchema,
+} from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/config";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Accompagnements | Les Nuances du Plaisir",
   description:
-    "Découvrez mes séances de sexothérapie : individuel, couple, en présentiel ou distanciel.",
-};
+    "Découvrez mes séances de sexothérapie : individuel, couple, en présentiel ou distanciel. Discussion & Guérison, S'épanouir dans son plaisir, Les attentes et les ententes.",
+  path: "/accompagnements",
+  keywords: [
+    "séances sexothérapie",
+    "sexothérapie couple",
+    "sexothérapie individuelle",
+    "sexothérapie distanciel",
+    "tarifs sexothérapie",
+  ],
+});
+
+const faqItems = [
+  {
+    question: "Pourquoi consulter un(e) sexothérapeute ?",
+    answer:
+      "Un(e) sexothérapeute est une personne en capacité de vous apporter des renseignements précis sur votre vie sexuelle, vos désirs et plaisirs. Il/elle peut vous aider à déchiffrer des traumatismes qu'ils soient aussi bien liés à l'enfance, qu'à l'adolescence, mais aussi dans la période adulte.",
+  },
+  {
+    question: "La différence entre sexothérapeute et thérapeute ?",
+    answer:
+      "Un(e) sexothérapeute est tout simplement un(e) thérapeute spécialisé(e) dans la sexualité et la sensualité. Il/elle a pour but d'interpréter et d'analyser ce que certains comportements corporels ou verbaux peuvent traduire.",
+  },
+  {
+    question: "Comment se déroule la première séance ?",
+    answer:
+      "Lors de la première séance, vous pouvez venir aussi bien seul(e) qu'accompagné(e). Le rôle du sexothérapeute sera d'être à l'écoute et observateur. À la fin de ce premier rendez-vous, vous aurez un récapitulatif des points à travailler.",
+  },
+];
 
 export default function AccompagnementsPage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Pourquoi consulter un(e) sexothérapeute ?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Un(e) sexothérapeute est une personne en capacité de vous apporter des renseignements précis sur votre vie sexuelle, vos désirs et plaisirs. Il/elle peut vous aider à déchiffrer des traumatismes qu'ils soient aussi bien liés à l'enfance, qu'à l'adolescence, mais aussi dans la période adulte.",
+  const breadcrumbItems = [
+    { name: "Accueil", href: "/" },
+    { name: "Accompagnements", href: "/accompagnements" },
+  ];
+  const breadcrumb = breadcrumbSchema(breadcrumbItems);
+
+  const graph = buildGraph([
+    webPageSchema({
+      url: `${SITE_URL}/accompagnements`,
+      name: "Accompagnements",
+      description:
+        "Découvrez mes séances de sexothérapie : individuel, couple, en présentiel ou distanciel.",
+      type: "CollectionPage",
+      breadcrumbId: breadcrumb["@id"] as string,
+    }),
+    breadcrumb,
+    faqSchema(faqItems),
+    ...services.map((s, i) =>
+      serviceSchema(
+        {
+          name: s.title,
+          description: s.description,
+          price: s.price,
+          duration: s.duration,
         },
-      },
-      {
-        "@type": "Question",
-        name: "La différence entre sexothérapeute et thérapeute ?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Un(e) sexothérapeute est tout simplement un(e) thérapeute spécialisé(e) dans la sexualité et la sensualité. Il/elle a pour but d'interpréter et d'analyser ce que certains comportements corporels ou verbaux peuvent traduire.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Comment se déroule la première séance ?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Lors de la première séance, vous pouvez venir aussi bien seul(e) qu'accompagné(e). Le rôle du sexothérapeute sera d'être à l'écoute et observateur. À la fin de ce premier rendez-vous, vous aurez un récapitulatif des points à travailler.",
-        },
-      },
-    ],
-  };
+        i + 1,
+      ),
+    ),
+  ]);
 
   return (
     <main className="min-h-screen bg-background overflow-hidden">
-      <JsonLd data={faqJsonLd} />
+      <JsonLd data={graph} />
 
-      {/* EN-TÊTE DE PAGE */}
       <section className="relative py-20 md:py-32 text-center px-4">
-        <FadeIn>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-secondary mb-6 leading-tight">
-            Mes{" "}
-            <span className="text-primary italic font-light">
-              accompagnements
-            </span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-            Des séances sur-mesure pour vous reconnecter à vos désirs et
-            retrouver l&apos;harmonie intérieure. En présentiel (Haut Valromey)
-            ou en distanciel.
-          </p>
-        </FadeIn>
+        <div className="container mx-auto max-w-6xl">
+          <Breadcrumbs
+            items={breadcrumbItems}
+            align="center"
+            className="mb-6"
+          />
+          <FadeIn>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-secondary mb-6 leading-tight">
+              Mes{" "}
+              <span className="text-primary italic font-light">
+                accompagnements
+              </span>
+            </h1>
+            <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
+              Des séances sur-mesure pour vous reconnecter à vos désirs et
+              retrouver l&apos;harmonie intérieure. En présentiel (Haut
+              Valromey) ou en distanciel.
+            </p>
+          </FadeIn>
+        </div>
       </section>
 
-      {/* SECTION SERVICES DÉTAILLÉS */}
       <section className="py-12 md:py-20 bg-white">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -80,15 +121,12 @@ export default function AccompagnementsPage() {
                 delay={0.1 * index}
                 className="h-full"
               >
-                {/* CARTE CLIQUABLE */}
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
                   className="block h-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-3xl"
                 >
                   <div className="flex flex-col h-full bg-white rounded-3xl border border-border/60 shadow-sm overflow-hidden group hover:shadow-[0_20px_40px_-15px_rgba(74,44,63,0.1)] hover:border-primary/30 transition-all duration-300 hover:-translate-y-2">
-                    {/* Header de la carte */}
                     <div className="p-8 pb-6 border-b border-border/40 bg-white relative overflow-hidden">
-                      {/* Effet de halo au survol en arrière-plan */}
                       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-primary/10 transition-colors duration-500"></div>
 
                       <div className="w-12 h-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
@@ -113,7 +151,6 @@ export default function AccompagnementsPage() {
                       </div>
                     </div>
 
-                    {/* Description */}
                     <div className="p-8 pt-6 flex-1 flex flex-col bg-white">
                       <p className="text-muted-foreground leading-relaxed mb-8 flex-1">
                         {service.description}
@@ -132,7 +169,6 @@ export default function AccompagnementsPage() {
         </div>
       </section>
 
-      {/* SECTION FAQ */}
       <section className="py-20 md:py-32 bg-background">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <FadeIn className="text-center mb-16">
@@ -154,12 +190,7 @@ export default function AccompagnementsPage() {
                   Pourquoi consulter un(e) sexothérapeute ?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">
-                  Un(e) sexothérapeute est une personne en capacité de vous
-                  apporter des renseignements précis sur votre vie sexuelle, vos
-                  désirs et plaisirs. Il/elle peut vous aider à déchiffrer des
-                  traumatismes qu&apos;ils soient aussi bien liés à
-                  l&apos;enfance, qu&apos;à l&apos;adolescence, mais aussi dans
-                  la période adulte.
+                  {faqItems[0].answer}
                 </AccordionContent>
               </AccordionItem>
 
@@ -207,7 +238,6 @@ export default function AccompagnementsPage() {
         </div>
       </section>
 
-      {/* CTA FINAL */}
       <section className="py-20 bg-secondary text-center px-4">
         <FadeIn>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">

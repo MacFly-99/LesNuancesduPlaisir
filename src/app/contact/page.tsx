@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   MapPin,
   Phone,
@@ -8,26 +9,53 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { buildGraph, webPageSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL, CONTACT } from "@/lib/seo/config";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact | Les Nuances du Plaisir",
   description:
-    "Prenez contact pour toute question ou pour organiser votre première séance de sexothérapie.",
-};
+    "Prenez contact pour toute question ou pour organiser votre première séance de sexothérapie. Email direct, réponse sous 48h ouvrées.",
+  path: "/contact",
+  keywords: [
+    "contact sexothérapeute",
+    "prendre rendez-vous sexothérapie",
+    "email sexothérapeute Haut Valromey",
+  ],
+});
 
-const CONTACT_EMAIL = "isaacpro.bera@gmail.com";
-
-// Lien mailto avec sujet + corps pré-remplis
-const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+const MAILTO_HREF = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
   "Prise de contact — Les Nuances du Plaisir",
 )}&body=${encodeURIComponent(
   "Bonjour,\n\nJe me permets de vous contacter au sujet de :\n\n\n\nNom : \nTéléphone (optionnel) : \n\nCordialement,",
 )}`;
 
 export default function ContactPage() {
+  const breadcrumbItems = [
+    { name: "Accueil", href: "/" },
+    { name: "Contact", href: "/contact" },
+  ];
+  const breadcrumb = breadcrumbSchema(breadcrumbItems);
+
+  const graph = buildGraph([
+    webPageSchema({
+      url: `${SITE_URL}/contact`,
+      name: "Contact",
+      description:
+        "Prenez contact pour toute question ou pour organiser votre première séance de sexothérapie.",
+      type: "ContactPage",
+      breadcrumbId: breadcrumb["@id"] as string,
+    }),
+    breadcrumb,
+  ]);
+
   return (
     <main className="min-h-screen bg-background py-20 md:py-32 relative overflow-hidden">
-      {/* Éléments décoratifs en arrière-plan (taches de couleur) */}
+      <JsonLd data={graph} />
+
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-sage-light/30 blur-3xl"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-3xl"></div>
@@ -35,6 +63,11 @@ export default function ContactPage() {
 
       <div className="container mx-auto px-4 md:px-8">
         <div className="max-w-5xl mx-auto">
+          <Breadcrumbs
+            items={breadcrumbItems}
+            align="center"
+            className="mb-8"
+          />
           <FadeIn className="text-center mb-16">
             <h1 className="text-4xl md:text-6xl font-bold text-secondary mb-4">
               Contactez-moi
@@ -47,7 +80,6 @@ export default function ContactPage() {
           </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* Colonne de gauche : Coordonnées */}
             <FadeIn delay={0.2} className="h-full">
               <div className="h-full bg-white/60 backdrop-blur-sm p-8 md:p-10 rounded-3xl border border-border/50 shadow-sm">
                 <h2 className="text-2xl font-serif font-semibold text-secondary mb-6">
@@ -90,10 +122,10 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium text-foreground">Téléphone</p>
                       <a
-                        href="tel:+33651403415"
+                        href={`tel:${CONTACT.phone}`}
                         className="text-muted-foreground text-sm mt-1 inline-block hover:text-primary transition-colors"
                       >
-                        +33 6 51 40 34 15
+                        {CONTACT.phoneDisplay}
                       </a>
                     </div>
                   </div>
@@ -105,10 +137,10 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium text-foreground">Email</p>
                       <a
-                        href={`mailto:${CONTACT_EMAIL}`}
+                        href={`mailto:${CONTACT.email}`}
                         className="text-muted-foreground text-sm mt-1 inline-block hover:text-primary transition-colors break-all"
                       >
-                        {CONTACT_EMAIL}
+                        {CONTACT.email}
                       </a>
                     </div>
                   </div>
@@ -116,7 +148,6 @@ export default function ContactPage() {
               </div>
             </FadeIn>
 
-            {/* Colonne de droite : CTA mailto */}
             <FadeIn delay={0.4} className="h-full">
               <div className="h-full flex flex-col bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-border/40">
                 <div className="bg-sage-light/60 w-14 h-14 rounded-full flex items-center justify-center text-sage-dark mb-6">
@@ -153,10 +184,10 @@ export default function ContactPage() {
                   <p className="text-sm text-muted-foreground">
                     Vous préférez la voix ?{" "}
                     <a
-                      href="tel:+33651403415"
+                      href={`tel:${CONTACT.phone}`}
                       className="font-medium text-primary hover:underline"
                     >
-                      Appelez-moi au +33 6 51 40 34 15
+                      Appelez-moi au {CONTACT.phoneDisplay}
                     </a>
                   </p>
                 </div>
