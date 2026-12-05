@@ -1,16 +1,32 @@
-import { ContactForm } from "@/components/marketing/contact-form";
-import { MapPin, Phone, Clock } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Clock,
+  Mail,
+  ArrowRight,
+  MessageCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
 
 export const metadata = {
   title: "Contact | Les Nuances du Plaisir",
-  description: "Prenez contact pour toute question ou pour organiser votre première séance de sexothérapie.",
+  description:
+    "Prenez contact pour toute question ou pour organiser votre première séance de sexothérapie.",
 };
+
+const CONTACT_EMAIL = "isaacpro.bera@gmail.com";
+
+// Lien mailto avec sujet + corps pré-remplis
+const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  "Prise de contact — Les Nuances du Plaisir",
+)}&body=${encodeURIComponent(
+  "Bonjour,\n\nJe me permets de vous contacter au sujet de :\n\n\n\nNom : \nTéléphone (optionnel) : \n\nCordialement,",
+)}`;
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background py-20 md:py-32 relative overflow-hidden">
-      
       {/* Éléments décoratifs en arrière-plan (taches de couleur) */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-sage-light/30 blur-3xl"></div>
@@ -19,23 +35,25 @@ export default function ContactPage() {
 
       <div className="container mx-auto px-4 md:px-8">
         <div className="max-w-5xl mx-auto">
-          
           <FadeIn className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-bold text-secondary mb-4">Contactez-moi</h1>
+            <h1 className="text-4xl md:text-6xl font-bold text-secondary mb-4">
+              Contactez-moi
+            </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Bienvenue dans un monde de possibilités illimitées, où nous voyagerons ensemble à travers vos particularités pour une vie épanouie.
+              Bienvenue dans un monde de possibilités illimitées, où nous
+              voyagerons ensemble à travers vos particularités pour une vie
+              épanouie.
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 items-start">
-            
-            {/* Colonne de gauche : Infos */}
-            <FadeIn delay={0.2} className="lg:col-span-2 space-y-8">
-              <div className="bg-white/60 backdrop-blur-sm p-8 rounded-3xl border border-border/50 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {/* Colonne de gauche : Coordonnées */}
+            <FadeIn delay={0.2} className="h-full">
+              <div className="h-full bg-white/60 backdrop-blur-sm p-8 md:p-10 rounded-3xl border border-border/50 shadow-sm">
                 <h2 className="text-2xl font-serif font-semibold text-secondary mb-6">
-                  Informations pratiques
+                  Coordonnées
                 </h2>
-                
+
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="bg-sage-light p-3 rounded-full text-sage-dark shrink-0">
@@ -43,7 +61,11 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Adresse</p>
-                      <p className="text-muted-foreground text-sm mt-1">9 Route des Terments<br />01260 Haut Valromey</p>
+                      <p className="text-muted-foreground text-sm mt-1">
+                        9 Route des Terments
+                        <br />
+                        01260 Haut Valromey
+                      </p>
                     </div>
                   </div>
 
@@ -53,7 +75,11 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Horaires</p>
-                      <p className="text-muted-foreground text-sm mt-1">Lundi au Vendredi<br />9h00 - 17h00</p>
+                      <p className="text-muted-foreground text-sm mt-1">
+                        Lundi au Vendredi
+                        <br />
+                        9h00 - 17h00
+                      </p>
                     </div>
                   </div>
 
@@ -63,20 +89,79 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Téléphone</p>
-                      <p className="text-muted-foreground text-sm mt-1">+33 6 51 40 34 15</p>
+                      <a
+                        href="tel:+33651403415"
+                        className="text-muted-foreground text-sm mt-1 inline-block hover:text-primary transition-colors"
+                      >
+                        +33 6 51 40 34 15
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="bg-sage-light p-3 rounded-full text-sage-dark shrink-0">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-foreground">Email</p>
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="text-muted-foreground text-sm mt-1 inline-block hover:text-primary transition-colors break-all"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
                     </div>
                   </div>
                 </div>
               </div>
             </FadeIn>
 
-            {/* Colonne de droite : Formulaire */}
-            <FadeIn delay={0.4} className="lg:col-span-3">
-              <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-border/40">
-                <ContactForm />
+            {/* Colonne de droite : CTA mailto */}
+            <FadeIn delay={0.4} className="h-full">
+              <div className="h-full flex flex-col bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-border/40">
+                <div className="bg-sage-light/60 w-14 h-14 rounded-full flex items-center justify-center text-sage-dark mb-6">
+                  <MessageCircle className="w-7 h-7" />
+                </div>
+
+                <h2 className="text-2xl font-serif font-semibold text-secondary mb-3">
+                  Écrivez-moi directement
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  Une question, une hésitation, une envie de prendre rendez-vous
+                  ? Le plus simple est de m&apos;envoyer un email. Je vous
+                  réponds personnellement sous 48h ouvrées.
+                </p>
+
+                <a
+                  href={MAILTO_HREF}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 h-14 text-base font-medium text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg"
+                >
+                  <Mail className="h-5 w-5" />
+                  M&apos;écrire un email
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </a>
+
+                <div className="mt-6 flex items-start gap-3 text-sm text-muted-foreground">
+                  <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0 text-sage-dark" />
+                  <p>
+                    Vos échanges restent strictement confidentiels. Aucune
+                    donnée n&apos;est collectée ni stockée sur ce site.
+                  </p>
+                </div>
+
+                <div className="mt-auto pt-8 border-t border-border/40">
+                  <p className="text-sm text-muted-foreground">
+                    Vous préférez la voix ?{" "}
+                    <a
+                      href="tel:+33651403415"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      Appelez-moi au +33 6 51 40 34 15
+                    </a>
+                  </p>
+                </div>
               </div>
             </FadeIn>
-
           </div>
         </div>
       </div>
