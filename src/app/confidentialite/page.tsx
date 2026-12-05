@@ -1,13 +1,42 @@
+import type { Metadata } from "next";
 import { FadeIn } from "@/components/ui/fade-in";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { buildGraph, webPageSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SITE_URL } from "@/lib/seo/config";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Politique de Confidentialité | Les Nuances du Plaisir",
-};
+  description:
+    "Politique de confidentialité du site Les Nuances du Plaisir : aucune collecte de données via ce site, RGPD, droits, cookies.",
+  path: "/confidentialite",
+  noIndex: true,
+});
 
 export default function ConfidentialitePage() {
+  const breadcrumbItems = [
+    { name: "Accueil", href: "/" },
+    { name: "Politique de Confidentialité", href: "/confidentialite" },
+  ];
+  const breadcrumb = breadcrumbSchema(breadcrumbItems);
+
+  const graph = buildGraph([
+    webPageSchema({
+      url: `${SITE_URL}/confidentialite`,
+      name: "Politique de Confidentialité",
+      description:
+        "Politique de confidentialité du site Les Nuances du Plaisir.",
+      breadcrumbId: breadcrumb["@id"] as string,
+    }),
+    breadcrumb,
+  ]);
+
   return (
     <main className="min-h-screen bg-background py-20 md:py-32">
+      <JsonLd data={graph} />
       <div className="container mx-auto px-4 md:px-8 max-w-3xl">
+        <Breadcrumbs items={breadcrumbItems} align="center" className="mb-8" />
         <FadeIn>
           <h1 className="text-4xl md:text-5xl font-bold text-secondary mb-10 text-center">
             Politique de Confidentialité

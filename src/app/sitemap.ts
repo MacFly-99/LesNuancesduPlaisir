@@ -1,50 +1,45 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://lesnuancesduplaisir.vercel.app'
+  const buildDate = new Date();
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      url: SITE_URL,
+      lastModified: buildDate,
+      changeFrequency: "weekly",
       priority: 1,
+      alternates: { languages: { "fr-FR": SITE_URL } },
     },
     {
-      url: `${baseUrl}/a-propos`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${SITE_URL}/a-propos`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
       priority: 0.8,
+      alternates: { languages: { "fr-FR": `${SITE_URL}/a-propos` } },
     },
     {
-      url: `${baseUrl}/accompagnements`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${SITE_URL}/accompagnements`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
       priority: 0.8,
+      alternates: { languages: { "fr-FR": `${SITE_URL}/accompagnements` } },
     },
     {
-      url: `${baseUrl}/rendez-vous`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      url: `${SITE_URL}/rendez-vous`,
+      lastModified: buildDate,
+      changeFrequency: "weekly",
       priority: 0.9,
+      alternates: { languages: { "fr-FR": `${SITE_URL}/rendez-vous` } },
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${SITE_URL}/contact`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
       priority: 0.7,
+      alternates: { languages: { "fr-FR": `${SITE_URL}/contact` } },
     },
-    {
-      url: `${baseUrl}/mentions-legales`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/confidentialite`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ]
+    // Pages légales : retirées volontairement (noindex côté metadata)
+  ];
 }

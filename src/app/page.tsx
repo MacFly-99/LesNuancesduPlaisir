@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,37 +6,39 @@ import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/ui/fade-in";
 import { services } from "@/data/services";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { buildGraph, webPageSchema } from "@/lib/seo/schema";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+} from "@/lib/seo/config";
+
+export const metadata: Metadata = buildMetadata({
+  title: `${SITE_NAME} | ${SITE_TAGLINE}`,
+  description: SITE_DESCRIPTION,
+  path: "/",
+  keywords: [
+    "sexothérapie",
+    "sexothérapeute Haut Valromey",
+    "thérapie de couple",
+    "bien-être intime",
+  ],
+});
 
 export default function Home() {
-  // Les données structurées pour le SEO Local
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    name: "Les Nuances du Plaisir",
-    image: "https://lesnuancesduplaisir.vercel.app/logo.png",
-    description:
-      "Accompagnement en sexothérapie pour une vie intime épanouie. Séances individuelles, en couple, présentiel ou distanciel.",
-    url: "https://lesnuancesduplaisir.vercel.app",
-    telephone: "+33651403415",
-    priceRange: "€€",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "9 Route des Terments",
-      addressLocality: "Haut Valromey",
-      postalCode: "01260",
-      addressCountry: "FR",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "17:00",
-    },
-  };
+  const homeGraph = buildGraph([
+    webPageSchema({
+      url: SITE_URL,
+      name: `${SITE_NAME} | ${SITE_TAGLINE}`,
+      description: SITE_DESCRIPTION,
+    }),
+  ]);
 
   return (
     <main className="flex flex-col overflow-hidden">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={homeGraph} />
 
       {/* ================= HERO SECTION ================= */}
       <section className="relative flex flex-col items-center justify-center min-h-[75vh] px-4 py-20 md:py-32 text-center">
@@ -85,9 +88,10 @@ export default function Home() {
               className="relative h-100 md:h-150 w-full rounded-3xl overflow-hidden shadow-2xl"
             >
               <Image
-                src="/abstract.jpg"
+                src="/abstract.webp"
                 alt="Univers sensoriel et abstrait"
                 fill
+                priority
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
@@ -154,7 +158,6 @@ export default function Home() {
                 delay={0.2 + index * 0.2}
                 className="h-full"
               >
-                {/* On enveloppe la carte dans un Link avec le paramètre URL */}
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
                   className="block h-full outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-3xl"
@@ -167,7 +170,6 @@ export default function Home() {
                       {service.description}
                     </p>
 
-                    {/* Badges Tarif / Durée */}
                     <div className="flex items-center justify-between pt-6 border-t border-border mt-auto mb-4">
                       <span className="font-serif text-2xl font-medium text-primary">
                         {service.price}
@@ -177,7 +179,6 @@ export default function Home() {
                       </span>
                     </div>
 
-                    {/* Indication visuelle de clic */}
                     <div className="flex items-center text-sm font-medium text-sage-dark mt-2 group-hover:text-primary transition-colors">
                       Se renseigner sur cette séance
                       <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
