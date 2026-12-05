@@ -7,7 +7,9 @@ import { Clock, Info } from "lucide-react"; // Ajout de Info
 import { toast } from "sonner";
 
 export default function RendezVousPage() {
-  const [activeCalLink, setActiveCalLink] = useState("isaac-beral-wisyap/consultation-de-1h");
+  const [activeCalLink, setActiveCalLink] = useState(
+    "isaac-beral-wisyap/consultation-de-1h",
+  );
 
   // ÉCOUTEUR D'ÉVÉNEMENT GLOBAL POUR LA NOTIFICATION
   useEffect(() => {
@@ -18,12 +20,21 @@ export default function RendezVousPage() {
     };
 
     window.addEventListener("bookingSuccessful", handleBookingSuccess);
-    return () => window.removeEventListener("bookingSuccessful", handleBookingSuccess);
+    return () =>
+      window.removeEventListener("bookingSuccessful", handleBookingSuccess);
   }, []);
 
   const options = [
-    { label: "Séance de 1h", duration: "60 min", link: "isaac-beral-wisyap/consultation-de-1h" },
-    { label: "Séance de 1h30", duration: "90 min", link: "isaac-beral-wisyap/consultation-de-1h30" },
+    {
+      label: "Séance de 1h",
+      duration: "60 min",
+      link: "isaac-beral-wisyap/consultation-de-1h",
+    },
+    {
+      label: "Séance de 1h30",
+      duration: "90 min",
+      link: "isaac-beral-wisyap/consultation-de-1h30",
+    },
   ];
 
   return (
@@ -39,12 +50,17 @@ export default function RendezVousPage() {
             Organisez votre rencontre
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choisissez la durée de votre séance, puis sélectionnez le créneau qui vous convient. La prise de rendez-vous se fait en toute confidentialité.
+            Choisissez la durée de votre séance, puis sélectionnez le créneau
+            qui vous convient. La prise de rendez-vous se fait en toute
+            confidentialité.
           </p>
         </FadeIn>
 
         {/* Sélecteur de prestation */}
-        <FadeIn delay={0.1} className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+        <FadeIn
+          delay={0.1}
+          className="flex flex-col sm:flex-row justify-center gap-4 mb-8"
+        >
           {options.map((option) => (
             <button
               key={option.link}
@@ -55,10 +71,14 @@ export default function RendezVousPage() {
                   : "bg-white text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
               }`}
             >
-              <Clock className={`w-5 h-5 ${activeCalLink === option.link ? "text-white" : "text-primary"}`} />
+              <Clock
+                className={`w-5 h-5 ${activeCalLink === option.link ? "text-white" : "text-primary"}`}
+              />
               <div className="text-left">
                 <span className="block font-semibold">{option.label}</span>
-                <span className={`text-sm ${activeCalLink === option.link ? "text-white/80" : "text-muted-foreground"}`}>
+                <span
+                  className={`text-sm ${activeCalLink === option.link ? "text-white/80" : "text-muted-foreground"}`}
+                >
                   {option.duration}
                 </span>
               </div>
@@ -71,10 +91,14 @@ export default function RendezVousPage() {
           <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 md:p-5 flex gap-4 items-start">
             <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <div className="text-sm text-foreground/80 leading-relaxed">
-              <strong className="text-secondary block mb-1">Conditions de réservation</strong>
-              Le règlement de la séance s'effectue directement lors de la prise de rendez-vous. 
-              Toute annulation doit être effectuée au moins <strong>48 heures à l'avance</strong>. 
-              En cas d'absence non justifiée (no-show), la séance ne sera ni reportée ni remboursée.
+              <strong className="text-secondary block mb-1">
+                Conditions de réservation
+              </strong>
+              Le règlement de la séance s&apos;effectue directement lors de la
+              prise de rendez-vous. Toute annulation doit être effectuée au
+              moins <strong>48 heures à l&apos;avance</strong>. En cas
+              d&apos;absence non justifiée (no-show), la séance ne sera ni
+              reportée ni remboursée.
             </div>
           </div>
         </FadeIn>
