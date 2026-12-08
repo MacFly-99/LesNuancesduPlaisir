@@ -7,7 +7,7 @@ export function Booking({ calLink }: { calLink: string }) {
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({ namespace: calLink });
-      
+
       // Configuration de l'interface
       cal("ui", {
         hideEventTypeDetails: false,
@@ -27,11 +27,17 @@ export function Booking({ calLink }: { calLink: string }) {
   }, [calLink]);
 
   return (
-    <Cal
-      namespace={calLink}
-      calLink={calLink}
-      style={{ width: "100%", height: "100%", overflow: "auto" }}
-      config={{ layout: "month_view" }}
-    />
+    // Ajout du data-testid et du style 100% pour que l'iframe prenne bien la place
+    <div
+      data-testid="cal-embed-wrapper"
+      style={{ width: "100%", height: "100%" }}
+    >
+      <Cal
+        namespace={calLink}
+        calLink={calLink}
+        style={{ width: "100%", height: "100%", overflow: "auto" }}
+        config={{ layout: "month_view" }}
+      />
+    </div>
   );
 }
