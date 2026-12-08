@@ -14,6 +14,9 @@ import {
   SITE_TAGLINE,
 } from "@/lib/seo/config";
 
+// Rendu dynamique obligatoire : le nonce CSP change à chaque requête
+export const dynamic = "force-dynamic";
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
 
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
   category: "health",
   classification: "Sexothérapie & Bien-être",
   applicationName: SITE_NAME,
-  referrer: "origin-when-cross-origin",
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   alternates: {
     canonical: SITE_URL,
