@@ -14,7 +14,6 @@ import {
   SITE_TAGLINE,
 } from "@/lib/seo/config";
 
-// Rendu dynamique obligatoire : le nonce CSP change à chaque requête
 export const dynamic = "force-dynamic";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -51,6 +50,14 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
     languages: { "fr-FR": SITE_URL, "x-default": SITE_URL },
   },
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     type: "website",
     locale: "fr_FR",
@@ -58,11 +65,20 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} - ${SITE_TAGLINE}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
+    images: ["/images/og-image.png"],
   },
   robots: {
     index: true,
@@ -78,7 +94,6 @@ export const metadata: Metadata = {
   verification: {
     google: "U49wJMUJn_r5yIm-OmTaELvfNxc8FvBSlUQG7TD4KV4",
   },
-  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
