@@ -88,7 +88,7 @@ export default function Home() {
               className="relative h-100 md:h-150 w-full rounded-3xl overflow-hidden shadow-2xl"
             >
               <Image
-                src="/abstract.webp"
+                src="/images/abstract.webp"
                 alt="Univers sensoriel et abstrait"
                 fill
                 priority

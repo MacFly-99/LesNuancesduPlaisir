@@ -118,7 +118,7 @@ export default function AProposPage() {
               className="relative order-1 lg:order-2 h-100 md:h-150 rounded-3xl overflow-hidden shadow-2xl"
             >
               <Image
-                src="/about.webp"
+                src="/images/about.webp"
                 alt="Approche sensorielle et spirituelle"
                 fill
                 className="object-cover"

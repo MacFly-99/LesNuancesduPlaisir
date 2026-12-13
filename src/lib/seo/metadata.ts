@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "./config";
 
 interface BuildMetadataOptions {
-  /** Titre complet (sera utilisé tel quel, sans template) */
   title: string;
   description: string;
-  /** Chemin relatif ex: "/contact" ou "/" pour la home */
   path: string;
   keywords?: string[];
   noIndex?: boolean;
@@ -19,6 +17,7 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataOptions): Metadata {
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
+
   return {
     title: { absolute: title },
     description,
@@ -37,11 +36,20 @@ export function buildMetadata({
       siteName: SITE_NAME,
       title,
       description,
+      images: [
+        {
+          url: "/images/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: SITE_NAME,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: ["/images/og-image.png"],
     },
     ...(noIndex && {
       robots: {
